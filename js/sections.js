@@ -830,7 +830,9 @@
     if (D.github) items.push(`<a href="${esc(D.github)}" target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>`);
     if (D.email) items.push(`<button data-copy-email data-magnetic>${esc(D.email)} ⧉</button>`);
     if (tel) items.push(`<a href="${esc(tel)}" data-magnetic>${esc(D.phone)} ☎</a>`);
-    items.push(`<a href="${esc(D.resume)}" target="_blank" rel="noopener" data-magnetic>Resume ↓</a>`);
+    items.push(D.resume
+      ? `<a href="${esc(D.resume)}" target="_blank" rel="noopener" data-magnetic>Resume ↓</a>`
+      : `<button data-open-resume data-magnetic>Resume ↓</button>`);
     items.push(`<button data-open-terminal data-magnetic>Open terminal &gt;_</button>`);
     links.innerHTML = items.join("");
     $("#year").textContent = new Date().getFullYear();

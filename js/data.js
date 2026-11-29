@@ -13,7 +13,7 @@ window.PORTFOLIO = {
   phone: "+91 88726 86825",
   linkedin: "https://www.linkedin.com/in/krrishna-gulati/",
   github: "",       // TODO (optional)
-  resume: "assets/resume.pdf", // TODO: drop your resume PDF at this path
+  resume: "",       // TODO: save your resume as assets/resume.pdf, then set this to "assets/resume.pdf"
 
   roles: [
     "Software Engineer II",

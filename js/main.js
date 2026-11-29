@@ -17,6 +17,10 @@
     if (!D.linkedin) { FX.toast("Coming soon", "LinkedIn link is being wired up", "🔗"); return; }
     window.open(D.linkedin, "_blank", "noopener");
   }
+  function openResume() {
+    if (!D.resume) { FX.toast("Coming soon", "The resume is being finalised", "📄"); return; }
+    window.open(D.resume, "_blank", "noopener");
+  }
 
   /* ---------- boot loader ---------- */
   function boot() {
@@ -117,7 +121,7 @@
       nav("About", "#about"), nav("Journey", "#journey"), nav("Stack", "#stack"), nav("How I work (MCP)", "#mcp"),
       nav("Work", "#work"), nav("Achievements", "#certs"), nav("Terminal", "#terminal"), nav("Contact", "#contact"),
       { ico: ">_", label: "Open terminal", grp: "Actions", run: () => Terminal.focus() },
-      { ico: "↓", label: "Open resume", grp: "Actions", run: () => window.open(D.resume, "_blank", "noopener") },
+      { ico: "↓", label: "Open resume", grp: "Actions", run: openResume },
       { ico: "@", label: "Copy email", grp: "Actions", run: copyEmail },
       { ico: "in", label: "Open LinkedIn", grp: "Actions", run: openLinkedIn },
       ...D.projects.map((p) => ({ ico: "◆", label: "Project: " + p.title, grp: "Work", run: () => Sections.openProject(p.id) })),
@@ -189,6 +193,7 @@
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-open-terminal]")) { e.preventDefault(); Terminal.focus(); }
       if (e.target.closest("[data-copy-email]")) { e.preventDefault(); copyEmail(); }
+      if (e.target.closest("[data-open-resume]")) { e.preventDefault(); openResume(); }
     });
   }
 

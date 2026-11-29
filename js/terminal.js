@@ -100,6 +100,7 @@ ML enthusiast · software developer · app developer · MCP & API integrator`);
       window.open(D.linkedin, "_blank", "noopener");
     },
     resume() {
+      if (!D.resume) return print("resume.pdf is being finalised. Check back soon 📄", "dim");
       print(`opening ${link(D.resume, "resume.pdf")}…`, "ok");
       window.open(D.resume, "_blank", "noopener");
     },

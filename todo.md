@@ -29,7 +29,8 @@ Each one is already on the site as a draft card. For each project, send: what it
 
 ## Pending from you
 
-- [ ] Resume PDF: save it as `assets/resume.pdf`
+- [ ] Resume PDF: save it as `assets/resume.pdf`, then set `resume: "assets/resume.pdf"`
+      in `js/data.js` (until then the Resume buttons show "coming soon")
 - [x] LinkedIn URL (added)
 - [x] Personal email (added)
 - [x] Phone number (added)
