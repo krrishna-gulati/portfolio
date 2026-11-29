@@ -26,9 +26,10 @@ stack, results, and links (GitHub, demo, screenshots).
 
 ## Fix on the resume
 
-- [ ] The Job Pilot "GitHub" link points to github.com/krrishnagulati/Job_pilot, which is a 404
-      (the hyphenated krrishna-gulati/Job_pilot is a 404 too). Make the repo public or fix the
-      link, then add it to the Job Pilot `links` in `js/data.js`.
+- [x] Job Pilot repo is public now and linked on the site (github.com/krrishna-gulati/Job_pilot)
+- [ ] The resume's Job Pilot "GitHub" link still points to github.com/**krrishnagulati**/Job_pilot
+      (no hyphen), which is a 404. Change it to github.com/**krrishna-gulati**/Job_pilot in Word,
+      re-export the PDF, replace `assets/Krrishna_Gulati_Resume.pdf` and push.
 
 ## Certificates
 

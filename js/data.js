@@ -192,7 +192,8 @@ window.PORTFOLIO = {
         "No paid LLM API: ranking runs on sentence-transformer embeddings and two local Hugging Face models.",
         "SQLite hash-based de-duplication means each alert only contains roles you haven't seen.",
         "Runs unattended every night via Task Scheduler and sends the digest over Gmail SMTP."
-      ]
+      ],
+      links: [{ label: "GitHub", url: "https://github.com/krrishna-gulati/Job_pilot" }]
     },
     {
       id: "peets-kk", title: "Peet's & Krispy Kreme Loyalty", subtitle: "Loyalty apps for global brands",
