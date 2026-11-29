@@ -714,11 +714,7 @@
       ${links.length ? `<div class="m__links">${links.map((l) => `<a class="btn btn--ghost btn--sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
       ${details ? "" : `<div class="m__soon"><i></i>Full case study (stack, architecture & results) dropping soon.</div>`}`;
 
-    lastFocus = document.activeElement;
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => $(".modal__close", modal).focus({ preventScroll: true }), 50);
+    openModalShell();
 
     if (p.demo === "sorter") {
       requestAnimationFrame(() => {
@@ -738,6 +734,30 @@
         setTimeout(() => modalSorter && modalSorter.run("quick"), 400);
       });
     }
+  }
+  function openModalShell() {
+    const modal = $("#modal");
+    lastFocus = document.activeElement;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    $(".modal__panel", modal).scrollTop = 0;
+    setTimeout(() => $(".modal__close", modal).focus({ preventScroll: true }), 50);
+  }
+  function openCert(i) {
+    const c = (D.certificates || [])[i];
+    if (!c) return;
+    if (modalSorter) { modalSorter.destroy(); modalSorter = null; }
+    $("#modalContent").innerHTML = `
+      <p class="m__eyebrow">${esc(c.award || "Certificate")}${c.badge ? " · ★ " + esc(c.badge) : ""}</p>
+      <h3 class="m__title" id="modalTitle">${esc(c.title)}</h3>
+      <p class="m__sub">${esc(c.issuer || "")}${c.date ? " · " + esc(c.date) : ""}</p>
+      <div class="m__links">
+        ${c.file ? `<a class="btn btn--sm" href="${esc(c.file)}" target="_blank" rel="noopener">Open PDF ↗</a>` : ""}
+        ${c.verify ? `<a class="btn btn--ghost btn--sm" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify${c.code ? " · code " + esc(c.code) : ""} ↗</a>` : ""}
+      </div>
+      ${c.image ? `<a class="m__cert" href="${esc(c.file || c.image)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="${esc(c.title)} certificate from ${esc(c.issuer || "")}"></a>` : ""}`;
+    openModalShell();
   }
   function closeModal() {
     const modal = $("#modal");
@@ -760,22 +780,41 @@
   function initCerts() {
     const grid = $("#certsGrid");
     const list = D.certificates || [];
+    const card = (c, i) => `
+      <article class="cert cert--real" data-reveal style="--d:${i * 0.08}s" data-cert="${i}" data-cursor="View" tabindex="0" role="button" aria-label="View ${esc(c.title)} certificate">
+        <div class="cert__media">
+          ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)} certificate from ${esc(c.issuer || "")}" loading="lazy">` : '<div class="cert__icon">🏅</div>'}
+          <span class="cert__shine" aria-hidden="true"></span>
+          ${c.badge ? `<span class="cert__badge">★ ${esc(c.badge)}</span>` : ""}
+        </div>
+        <div class="cert__body">
+          <span class="cert__kind">${esc(c.award || "Certificate")}</span>
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.issuer || "")}${c.date ? " · " + esc(c.date) : ""}</p>
+        </div>
+      </article>`;
+    const locked = (i, title, code) => `
+      <article class="cert cert--locked" data-reveal style="--d:${i * 0.08}s">
+        <div class="cert__icon">🔒</div>
+        <h3>${title}</h3>
+        <p class="mono">${code}.unlock() in progress…</p>
+        <div class="cert__bar"><i></i></div>
+      </article>`;
     grid.innerHTML = list.length
-      ? list.map((c, i) => `
-          <article class="cert" data-reveal style="--d:${i * 0.06}s">
-            <div class="cert__icon">🏅</div>
-            <h3>${esc(c.title)}</h3>
-            <p>${esc(c.issuer || "")}${c.date ? " · " + esc(c.date) : ""}</p>
-            ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">verify credential ↗</a>` : ""}
-          </article>`).join("")
-      : [1, 2, 3].map((i) => `
-          <article class="cert cert--locked" data-reveal style="--d:${i * 0.06}s">
-            <div class="cert__icon">🔒</div>
-            <h3>Locked achievement</h3>
-            <p class="mono">certificate_0${i}.unlock() in progress…</p>
-            <div class="cert__bar"><i></i></div>
-          </article>`).join("");
+      ? list.map(card).join("") + locked(list.length, "Next achievement loading", "next_achievement")
+      : [0, 1, 2].map((i) => locked(i, "Locked achievement", `certificate_0${i + 1}`)).join("");
     $$(".cert", grid).forEach(FX.observeReveal);
+
+    $$(".cert--real", grid).forEach((el) => {
+      const i = +el.dataset.cert;
+      el.addEventListener("click", () => openCert(i));
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCert(i); } });
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--px", ((e.clientX - r.left) / r.width) * 100 + "%");
+        el.style.setProperty("--py", ((e.clientY - r.top) / r.height) * 100 + "%");
+      });
+    });
   }
 
   function initContact() {
@@ -809,6 +848,7 @@
       initContact();
     },
     openProject,
+    openCert,
     closeModal
   };
 })();

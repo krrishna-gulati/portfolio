@@ -121,6 +121,7 @@
       { ico: "@", label: "Copy email", grp: "Actions", run: copyEmail },
       { ico: "in", label: "Open LinkedIn", grp: "Actions", run: openLinkedIn },
       ...D.projects.map((p) => ({ ico: "◆", label: "Project: " + p.title, grp: "Work", run: () => Sections.openProject(p.id) })),
+      ...(D.certificates || []).map((c, i) => ({ ico: "🏅", label: "Certificate: " + c.title, grp: "Trophy case", run: () => Sections.openCert(i) })),
       { ico: "🎉", label: "sudo hire-me", grp: "Fun", run: () => { Terminal.focus(); setTimeout(() => Terminal.typeAndRun("sudo hire-me"), 800); } },
       { ico: "💥", label: "Explode the hero", grp: "Fun", run: () => { go("#top"); setTimeout(() => { const c = Hero.center(); Hero.explode(c.x, c.y); }, scrollY > 50 ? 800 : 50); } },
       { ico: "▦", label: "Matrix mode", grp: "Fun", run: () => FX.matrixRain() },

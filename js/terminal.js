@@ -28,6 +28,8 @@
     ["projects", "things I've built"],
     ["open <n>", "open project #n"],
     ["skills", "the stack"],
+    ["certs", "my trophy case"],
+    ["cert <n>", "open certificate #n"],
     ["ai", "my AI toolbelt & MCP setup"],
     ["contact", "how to reach me"],
     ["resume", "open my resume"],
@@ -63,6 +65,19 @@ ML enthusiast · software developer · app developer · MCP & API integrator`);
       if (!p) return print(`usage: open &lt;1-${D.projects.length}&gt;`, "err");
       print(`opening <span class="hl">${esc(p.title)}</span>…`, "ok");
       setTimeout(() => window.Sections.openProject(p.id), 250);
+    },
+    certs() {
+      const l = D.certificates || [];
+      if (!l.length) return print("trophy case loading… 🔒", "dim");
+      print(l.map((c, i) => `  <span class="vi">${i + 1}</span>  ${esc(pad(c.title, 24))}<span class="dim">${esc(c.issuer)} · ${esc(c.date)}</span>${c.badge ? `  <span class="hl">★ ${esc(c.badge)}</span>` : ""}`).join("\n") +
+        `\n\n<span class="dim">tip: type</span> <span class="hl">cert 1</span> <span class="dim">to view one.</span>`);
+    },
+    cert(args) {
+      const l = D.certificates || [];
+      const n = parseInt(args[0], 10), c = l[n - 1];
+      if (!c) return print(`usage: cert &lt;1-${l.length}&gt;`, "err");
+      print(`opening <span class="hl">${esc(c.title)}</span>…`, "ok");
+      setTimeout(() => window.Sections.openCert(n - 1), 250);
     },
     skills() {
       print(Object.values(D.skills).map((s) => `<span class="hl">${esc(s.title)}</span>\n  ${s.chips.map(esc).join(" · ")}`).join("\n"));
@@ -116,8 +131,10 @@ ML enthusiast · software developer · app developer · MCP & API integrator`);
       FX.matrixRain();
     },
     ls(args) {
-      if ((args[0] || "").replace(/\/$/, "") === "projects") return cmds.projects();
-      print(`<span class="vi">experience/</span>  <span class="vi">projects/</span>  about.txt  skills.json  resume.pdf  <span class="vi">secrets/</span>`);
+      const d = (args[0] || "").replace(/\/$/, "");
+      if (d === "projects") return cmds.projects();
+      if (d === "certificates") return cmds.certs();
+      print(`<span class="vi">experience/</span>  <span class="vi">projects/</span>  <span class="vi">certificates/</span>  about.txt  skills.json  resume.pdf  <span class="vi">secrets/</span>`);
     },
     cat(args) {
       const f = (args[0] || "").toLowerCase();
@@ -148,6 +165,8 @@ ML enthusiast · software developer · app developer · MCP & API integrator`);
   cmds.experiences = cmds.experience;
   cmds.journey = cmds.experience;
   cmds.stack = cmds.skills;
+  cmds.certificates = cmds.certs;
+  cmds.trophies = cmds.certs;
   cmds.mcp = cmds.ai;
   cmds.hi = cmds.hello;
   cmds["?"] = cmds.help;

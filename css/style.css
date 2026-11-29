@@ -476,13 +476,35 @@ kbd { font-family: var(--f-mono); padding: 2px 7px; border-radius: 6px; backgrou
 /* =====================================================================
    ACHIEVEMENTS
    ===================================================================== */
-.certs__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: clamp(40px, 7vh, 64px); }
+.certs__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin-top: clamp(40px, 7vh, 64px); }
 .cert { position: relative; padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); min-height: 190px; display: flex; flex-direction: column; overflow: hidden; transition: border-color 0.4s, transform 0.5s var(--ease); }
 .cert:hover { border-color: rgba(212, 255, 63, 0.4); transform: translateY(-4px); }
 .cert__icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; background: var(--lime-d); border: 1px solid rgba(212, 255, 63, 0.3); }
 .cert h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; margin-top: 18px; line-height: 1.2; letter-spacing: -0.02em; }
 .cert p { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
 .cert a { margin-top: auto; padding-top: 14px; font-family: var(--f-mono); font-size: 0.75rem; color: var(--lime); }
+/* real certificate cards: preview image + holographic shine */
+.cert--real { --px: 50%; --py: 50%; padding: 0; cursor: pointer; outline: none; }
+.cert--real:hover, .cert--real:focus-visible { border-color: rgba(212, 255, 63, 0.45); box-shadow: 0 30px 70px -30px rgba(212, 255, 63, 0.3); }
+.cert.is-in:hover { transform: translateY(-6px); }
+.cert__media { position: relative; aspect-ratio: 22 / 17; overflow: hidden; border-bottom: 1px solid var(--line); background: #111; }
+.cert__media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75) brightness(0.72); transform: scale(1.01); transition: filter 0.5s, transform 0.9s var(--ease); }
+.cert--real:hover .cert__media img, .cert--real:focus-visible .cert__media img { filter: none; transform: scale(1.05); }
+.cert__shine {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: overlay; transition: opacity 0.4s;
+  background:
+    radial-gradient(circle at var(--px) var(--py), rgba(255, 255, 255, 0.6), transparent 42%),
+    linear-gradient(115deg, transparent 20%, rgba(212, 255, 63, 0.45) 40%, rgba(139, 92, 246, 0.45) 55%, rgba(34, 211, 238, 0.4) 70%, transparent 85%);
+  background-size: 100% 100%, 250% 250%;
+  background-position: center, var(--px) var(--py);
+}
+.cert--real:hover .cert__shine { opacity: 1; }
+.cert__badge { position: absolute; top: 12px; left: 12px; font-family: var(--f-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #000; background: var(--lime); padding: 5px 10px; border-radius: 999px; animation: glowTag 1.6s ease-in-out infinite; }
+.cert__body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.cert__kind { font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); }
+.cert__body h3 { margin-top: 8px; }
+.m__cert { display: block; margin-top: 24px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); }
+.m__cert img { width: 100%; }
 .cert--locked { border-style: dashed; background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255, 255, 255, 0.015) 12px 24px), var(--bg-2); }
 .cert--locked .cert__icon { background: rgba(255, 255, 255, 0.04); border-color: var(--line-2); filter: grayscale(1); }
 .cert--locked h3 { color: var(--dim); }

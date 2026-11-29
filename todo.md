@@ -21,8 +21,11 @@ Each one is already on the site as a draft card. For each project, send: what it
 
 ## Certificates
 
-- [ ] Send the list: name, issuer, date, credential URL, and an image if you have one
-      (for now the site shows three "locked achievement" slots)
+- [x] Coding Ninjas: Introduction to C++ (Certificate of Excellence, Top Performer)
+- [x] Coding Ninjas: Data Structures in C++
+- [x] Spoken Tutorial, IIT Bombay: Advanced C++
+- [ ] Any more? (`Desktop\certificate` also has "certificate introduction to c++.pdf"
+      and "krrishna_certificate.pdf", which aren't on the site yet)
 
 ## Pending from you
 

@@ -104,14 +104,14 @@ window.PORTFOLIO = {
   /* Skills. TODO: tune to your exact stack */
   skills: {
     ml:  { title: "Machine Learning", blurb: "Neural networks that solve real problems, from MRI scans to LLM agents.", chips: ["Python", "Machine Learning", "Neural Networks", "Deep Learning", "Computer Vision", "NLP", "LLM Agents"] },
-    dev: { title: "Software Development", blurb: "Clean, scalable systems from API to UI.", chips: ["JavaScript", "Python", "REST APIs", "SQL", "Git", "Azure"] },
+    dev: { title: "Software Development", blurb: "Clean, scalable systems from API to UI.", chips: ["C++", "Data Structures", "JavaScript", "Python", "REST APIs", "SQL", "Git", "Azure"] },
     app: { title: "App Development", blurb: "Customer-facing apps for global brands.", chips: ["Mobile Apps", "Zoho Creator", "Low-code", "UI Engineering"] },
     ai:  { title: "AI-native Workflow", blurb: "I stay current on AI tools and use them every day to make work faster.", chips: ["MCP", "Claude", "ChatGPT", "GitHub Copilot", "Prompt Engineering", "API Integrations"] }
   },
 
   marquee: [
     "Python", "Machine Learning", "Neural Networks", "Deep Learning", "Computer Vision", "LLM Agents", "MCP",
-    "REST APIs", "Azure Services", "Zoho Creator", "App Development", "JavaScript", "SQL",
+    "REST APIs", "Azure Services", "Zoho Creator", "App Development", "C++", "Data Structures", "JavaScript", "SQL",
     "Prompt Engineering", "Automation", "Git", "Loyalty Platforms"
   ],
 
@@ -201,8 +201,28 @@ window.PORTFOLIO = {
     }
   ],
 
-  /* Certificates. TODO. Format:
-     { title: "…", issuer: "…", date: "2025", url: "https://…" }
-     While this list is empty, the site shows "locked achievement" slots. */
-  certificates: []
+  /* Certificates (the "Trophy case"). Fields:
+     title, issuer, date, award, badge (optional highlight), file (PDF), image (preview JPG),
+     verify + code (optional credential check). Files live in assets/certificates/. */
+  certificates: [
+    {
+      title: "Introduction to C++", issuer: "Coding Ninjas", date: "Jan – Mar 2024",
+      award: "Certificate of Excellence", badge: "Top Performer",
+      file: "assets/certificates/coding-ninjas-intro-cpp-excellence.pdf",
+      image: "assets/certificates/coding-ninjas-intro-cpp-excellence.jpg"
+    },
+    {
+      title: "Data Structures in C++", issuer: "Coding Ninjas", date: "Jan – May 2024",
+      award: "Certificate of Completion",
+      file: "assets/certificates/coding-ninjas-data-structures-cpp.pdf",
+      image: "assets/certificates/coding-ninjas-data-structures-cpp.jpg"
+    },
+    {
+      title: "Advanced C++", issuer: "Spoken Tutorial · IIT Bombay", date: "Dec 2022",
+      award: "Certificate of Completion",
+      file: "assets/certificates/iit-bombay-advanced-cpp.pdf",
+      image: "assets/certificates/iit-bombay-advanced-cpp.jpg",
+      verify: "https://spoken-tutorial.in/csc/verify-test-certificate/", code: "2e414b0390"
+    }
+  ]
 };
