@@ -91,10 +91,11 @@
   /* ---------- count up ---------- */
   function countUp(el, to, dur = 1600) {
     if (reduce) { el.textContent = to; return; }
+    const dp = (String(to).split(".")[1] || "").length; // keep decimals, e.g. a CGPA of 8.98
     const t0 = performance.now();
     const step = (now) => {
       const p = clamp((now - t0) / dur, 0, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4)));
+      el.textContent = (to * (1 - Math.pow(1 - p, 4))).toFixed(dp);
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

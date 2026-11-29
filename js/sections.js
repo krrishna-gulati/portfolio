@@ -117,7 +117,7 @@
       if (idx < 0) return;
       const j = D.journey[idx];
       hudLevel.textContent = j.level;
-      FX.scramble(hudTitle, j.title.toUpperCase(), 500);
+      FX.scramble(hudTitle, (j.short || j.title).toUpperCase(), 500);
       if (up) {
         hud.classList.add("is-flash");
         setTimeout(() => hud.classList.remove("is-flash"), 500);

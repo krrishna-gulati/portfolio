@@ -6,113 +6,123 @@ window.PORTFOLIO = {
   name: "Krrishna Gulati",
   first: "KRRISHNA",
   last: "GULATI",
-  role: "Software Engineer II",
+  role: "AI Software Engineer II",
   company: "Americana Restaurants",
 
   email: "krrishnagulati@gmail.com",
   phone: "+91 88726 86825",
   linkedin: "https://www.linkedin.com/in/krrishna-gulati/",
-  github: "",       // TODO (optional)
-  resume: "",       // TODO: save your resume as assets/resume.pdf, then set this to "assets/resume.pdf"
+  github: "https://github.com/krrishna-gulati",
+  resume: "assets/Krrishna_Gulati_Resume.pdf",
 
   roles: [
-    "Software Engineer II",
+    "AI Software Engineer II",
+    "LLM Applications",
+    "MCP & Agents",
     "ML Enthusiast",
-    "App Developer",
-    "MCP & API Integrator",
-    "AI-native Builder"
+    "Python · APIs"
   ],
 
-  status: "Building the loyalty platform for KFC, Pizza Hut & Hardee's",
+  status: "Owning the Americana Loyalty Platform for KFC, Pizza Hut & Hardee's",
 
   // Words wrapped in *asterisks* glow lime as the visitor scrolls
   about:
-    "I build software that *thinks.* From an internship at *Airbus* to engineering *loyalty platforms* for some of the world's most-loved food brands at *Americana,* I turn *machine learning, neural networks, AI tools, APIs and MCP connections* into products that make everyday work *effortless.*",
+    "I build software that *thinks.* From automating aircraft workflows at *Airbus* to connecting *LLMs* to live business systems at *Americana,* I turn *MCP servers, AI agents, machine learning and neural networks* into products people use every day. Today that means the *loyalty platform* behind *KFC, Pizza Hut and Hardee's* in *13+ countries.*",
 
+  // value may have decimals (8.98 counts up as 8.98)
   stats: [
-    { value: 4,  suffix: "",  label: "Roles in 2 years" },
-    { value: 2,  suffix: "",  label: "Internships: Airbus & Americana" },
-    { value: 10, suffix: "+", label: "Projects built" },
-    { value: 3,  suffix: "",  label: "QSR brands on my current platform" }
+    { value: 4,    suffix: "",  label: "Roles in under 2 years, intern to AI SE II" },
+    { value: 13,   suffix: "+", label: "Countries on the loyalty platform I own" },
+    { value: 65,   suffix: "+", label: "Python automations at Airbus: 100+ hours down to 1 day" },
+    { value: 8.98, suffix: "",  label: "CGPA, B.Tech at PEC Chandigarh" }
   ],
 
-  /* Career progression, shown as levels in the "Level-Up Log" */
+  /* Career progression, shown as levels in the "Level-Up Log".
+     short = compact label for the XP HUD on desktop */
   journey: [
     {
       level: 0,
       badge: "Spawn point",
-      title: "B.Tech, Electronics Engineering",
+      title: "B.Tech, ECE",
+      short: "B.Tech · PEC",
       org: "Punjab Engineering College",
       place: "Chandigarh",
-      period: "2022 – 2026",            // TODO confirm start year
+      period: "2022 – 2026",
       points: [
-        "Electronics Engineering · Class of 2026",
-        "From circuits to code: crossed over into software, ML & AI"
+        "Electronics & Communication Engineering · CGPA 8.98",
+        "Minor in Artificial Intelligence, IIT Ropar · 100% academic scholarship",
+        "250+ DSA problems · ACM problem setter & workshop lead for 100+ juniors"
       ]
     },
     {
       level: 1,
       badge: "Side quest",
-      title: "Intern",
-      org: "Airbus",
+      title: "Software Detailed Design Engineer Intern",
+      short: "Intern · Airbus",
+      org: "Airbus India",
       place: "Bengaluru",
       period: "Jan 2025 – Jul 2025",
       points: [
-        "6th-semester internship at one of the world's largest aerospace companies",
-        "First taste of engineering at global scale"   // TODO: team & what you built
+        "Wrote 65+ Python scripts (pandas, NumPy, Tkinter) automating Single Aisle aircraft Excel workflows: 100+ hours of manual work down to 1 day",
+        "Improved the CDI-CMI tool and supported LRU validation & verification of technical documentation"
       ]
     },
     {
       level: 2,
       badge: "New region unlocked",
-      title: "Intern",
+      title: "Business Intelligence Developer Intern",
+      short: "BI Intern · Americana",
       org: "Americana Restaurants",
-      place: "",
+      place: "Mohali",
       period: "Jan 2026 – May 2026",
       points: [
-        "8th-semester internship",
-        "Converted to a full-time engineering role"
+        "Led an RDBMS-to-graph-database migration for relationship-aware retrieval in LLM integrations",
+        "Applied relational deep learning to build recommendation and forecasting engines",
+        "SQL/Python pipelines and Power BI dashboards for campaign ROI; automated recurring reports"
       ]
     },
     {
       level: 3,
       badge: "Class upgrade",
       title: "Software Engineer I",
+      short: "SE I · Americana",
       org: "Americana Restaurants",
-      place: "",
-      period: "Jun 2026 – Oct 2026",     // TODO confirm
+      place: "Mohali",
+      period: "May 2026 – Oct 2026",
       points: [
-        "Built on Azure services with Zoho Creator as the backend",
-        "App development for Peet's & Krispy Kreme"
+        "Built a custom MCP server on Zoho Creator that runs the backend of the Peet's Coffee & Krispy Kreme loyalty apps",
+        "Exposed loyalty data and operations as tools LLM agents can call",
+        "Integrated it with Microsoft Azure services and the business systems behind both apps"
       ]
     },
     {
       level: 4,
       badge: "Current level",
-      title: "Software Engineer II",
+      title: "AI Software Engineer II",
+      short: "AI SE II · Americana",
       org: "Americana Restaurants",
-      place: "",
-      period: "Nov 2026 – Present",
+      place: "Mohali",
+      period: "Oct 2026 – Present",
       current: true,
       points: [
-        "Working on the loyalty platform for KFC, Pizza Hut & Hardee's",
-        "Bringing AI tools, MCP connections & APIs into day-to-day engineering"
+        "Taking ownership of the Americana Loyalty Platform (ALP) for KFC, Pizza Hut & Hardee's, live in 13+ countries",
+        "Own the production MCP loyalty backend for Peet's Coffee & Krispy Kreme, improving it from user feedback"
       ]
     }
   ],
 
-  /* Skills. TODO: tune to your exact stack */
+  /* Skills (from the resume's Technical Skills section) */
   skills: {
-    ml:  { title: "Machine Learning", blurb: "Neural networks that solve real problems, from MRI scans to LLM agents.", chips: ["Python", "Machine Learning", "Neural Networks", "Deep Learning", "Computer Vision", "NLP", "LLM Agents"] },
-    dev: { title: "Software Development", blurb: "Clean, scalable systems from API to UI.", chips: ["C++", "Data Structures", "JavaScript", "Python", "REST APIs", "SQL", "Git", "Azure"] },
-    app: { title: "App Development", blurb: "Customer-facing apps for global brands.", chips: ["Mobile Apps", "Zoho Creator", "Low-code", "UI Engineering"] },
-    ai:  { title: "AI-native Workflow", blurb: "I stay current on AI tools and use them every day to make work faster.", chips: ["MCP", "Claude", "ChatGPT", "GitHub Copilot", "Prompt Engineering", "API Integrations"] }
+    ml:  { title: "Machine Learning", blurb: "Neural networks that solve real problems, from MRI scans to recommendation engines.", chips: ["TensorFlow / Keras", "PyTorch", "scikit-learn", "Neural Networks", "CNNs", "Transfer Learning", "Grad-CAM", "Relational DL"] },
+    dev: { title: "Software Development", blurb: "Clean, scalable systems from API to UI.", chips: ["Python", "SQL", "JavaScript", "C++", "Flask", "REST APIs", "HTML / CSS", "Git"] },
+    app: { title: "App Development", blurb: "Loyalty-app backends for global brands, on Zoho Creator and Azure.", chips: ["Zoho Creator", "Microsoft Azure", "MySQL", "SQLite", "Graph Databases", "Power BI"] },
+    ai:  { title: "AI & LLM Engineering", blurb: "MCP servers, agents and embeddings that connect LLMs to live systems, plus the AI tools I use every day.", chips: ["MCP Servers", "LLM Tool Integration", "AI Agents", "Embeddings", "Hugging Face Transformers", "Model Evaluation"] }
   },
 
   marquee: [
-    "Python", "Machine Learning", "Neural Networks", "Deep Learning", "Computer Vision", "LLM Agents", "MCP",
-    "REST APIs", "Azure Services", "Zoho Creator", "App Development", "C++", "Data Structures", "JavaScript", "SQL",
-    "Prompt Engineering", "Automation", "Git", "Loyalty Platforms"
+    "Python", "LLM Applications", "MCP Servers", "AI Agents", "Embeddings", "Hugging Face", "Neural Networks",
+    "TensorFlow", "PyTorch", "Grad-CAM", "Flask", "REST APIs", "Zoho Creator", "Microsoft Azure", "SQL",
+    "Graph Databases", "Power BI", "C++", "JavaScript", "Loyalty Platforms"
   ],
 
   aiTools: ["Claude", "ChatGPT", "GitHub Copilot", "MCP Servers", "Custom Agents", "REST / Webhooks"],
@@ -129,15 +139,21 @@ window.PORTFOLIO = {
     { id: "jobs",    short: "JP",  label: "Job Pilot",    call: "jobs.match" }
   ],
 
-  /* Projects. TODO: add details / links as they come in.
+  /* Projects.
      category: ai | ml | apps | enterprise | dev | hackathon
-     visual:   "sorter" | "scan" | (omit to use the glyph)            */
+     visual:   "sorter" | "scan" | (omit to use the glyph)
+     details:  extra paragraphs in the project pop-up (no details = "case study soon")
+     links:    [{ label, url }] buttons in the pop-up                         */
   projects: [
     {
-      id: "loyalty", title: "Loyalty Platform", subtitle: "KFC · Pizza Hut · Hardee's",
-      category: "enterprise", status: "Now building", featured: true, glyph: "★",
-      tags: ["Enterprise", "Loyalty", "APIs"],
-      blurb: "Engineering the loyalty platform behind three of the world's most iconic quick-service brands."
+      id: "loyalty", title: "Americana Loyalty Platform", subtitle: "KFC · Pizza Hut · Hardee's",
+      category: "enterprise", status: "Current role", featured: true, glyph: "★",
+      tags: ["Loyalty", "Enterprise", "13+ countries"],
+      blurb: "Taking ownership of the loyalty platform (ALP) behind Americana's highest-revenue loyalty brands, live in 13+ countries.",
+      details: [
+        "ALP runs loyalty for KFC, Pizza Hut and Hardee's, Americana's highest-revenue loyalty brands, across 13+ countries.",
+        "I'm taking ownership of the platform as AI Software Engineer II, after building the MCP loyalty backend for Peet's Coffee and Krispy Kreme."
+      ]
     },
     {
       id: "sorting", title: "Sorting Visualiser", subtitle: "Watch algorithms think",
@@ -146,16 +162,63 @@ window.PORTFOLIO = {
       blurb: "An interactive visualiser for classic sorting algorithms. Open the card to run one."
     },
     {
-      id: "brain", title: "Brain Tumour Detection", subtitle: "Deep learning × medical imaging",
-      category: "ml", status: "ML", visual: "scan",
-      tags: ["Neural Networks", "Deep Learning", "Computer Vision", "Medical AI"],
-      blurb: "A deep learning model that detects brain tumours from MRI scans."
+      id: "brain", title: "Brain Tumour Detection", subtitle: "4-class MRI classifier · 91.5% accuracy",
+      category: "ml", status: "Deep learning", visual: "scan",
+      tags: ["TensorFlow / Keras", "CNNs", "Transfer Learning", "Grad-CAM", "Flask"],
+      blurb: "An ensemble of a from-scratch CNN and fine-tuned VGG19, ResNet50 and EfficientNetB0 that reads an MRI scan as no tumour, glioma, meningioma or pituitary.",
+      details: [
+        "91.5% test accuracy on 402 held-out scans.",
+        "Leakage-free evaluation: a patient-level 70/15/15 split (a random split was leaking 164 test patients into training) and 10,000-sample bootstrap confidence intervals.",
+        "A Flask web app shows each model's answer, how many models agree, and Grad-CAM heatmaps, in about 2 seconds per scan."
+      ],
+      links: [{ label: "GitHub", url: "https://github.com/krrishna-gulati/Brain_tumour_detection" }]
     },
     {
-      id: "zoho-mcp", title: "Zoho MCP", subtitle: "LLMs ↔ Zoho, natively",
-      category: "ai", status: "AI", glyph: "MCP", featured: true,
-      tags: ["MCP", "Zoho", "LLM"],
-      blurb: "An MCP server that lets AI assistants talk directly to Zoho apps."
+      id: "zoho-mcp", title: "Zoho MCP", subtitle: "Loyalty data as LLM tools",
+      category: "ai", status: "Production", glyph: "MCP", featured: true,
+      tags: ["MCP", "Zoho Creator", "LLM Agents", "Azure"],
+      blurb: "A custom Model Context Protocol server on Zoho Creator that exposes loyalty data and operations as tools LLM agents can call.",
+      details: [
+        "It handles the backend of the Peet's Coffee and Krispy Kreme loyalty apps.",
+        "Integrated with Microsoft Azure services and the business systems behind both apps."
+      ]
+    },
+    {
+      id: "job-pilot", title: "Job Pilot", subtitle: "AI job-discovery agent",
+      category: "ai", status: "Agent", glyph: "✈",
+      tags: ["Python", "PyTorch", "Hugging Face", "Embeddings", "SQLite"],
+      blurb: "An agent that scrapes job boards with JobSpy, ranks new roles with embeddings and emails a daily digest of the matches.",
+      details: [
+        "No paid LLM API: ranking runs on sentence-transformer embeddings and two local Hugging Face models.",
+        "SQLite hash-based de-duplication means each alert only contains roles you haven't seen.",
+        "Runs unattended every night via Task Scheduler and sends the digest over Gmail SMTP."
+      ]
+    },
+    {
+      id: "peets-kk", title: "Peet's & Krispy Kreme Loyalty", subtitle: "Loyalty apps for global brands",
+      category: "apps", status: "Production", glyph: "◉",
+      tags: ["Loyalty Apps", "MCP", "Zoho Creator"],
+      blurb: "The loyalty apps for Peet's Coffee and Krispy Kreme. I built the MCP backend behind both and now own it in production.",
+      details: [
+        "As Software Engineer I, built the custom MCP server on Zoho Creator that handles the backend of both loyalty apps.",
+        "As AI Software Engineer II, I own that production backend and keep improving it from user feedback."
+      ]
+    },
+    {
+      id: "united", title: "Flight Difficulty Score", subtitle: "United Airlines Hackathon",
+      category: "hackathon", status: "Hackathon", glyph: "✦",
+      tags: ["Python", "Pandas", "scikit-learn", "Plotly"],
+      blurb: "A flight difficulty scoring model built for the United Airlines hackathon.",
+      details: [
+        "Engineered 7 features from 5 datasets (1.4M+ records).",
+        "Hybrid Linear Regression + Random Forest model: R² = 0.91, Spearman ρ = 0.878."
+      ]
+    },
+    {
+      id: "cloud", title: "Azure × Zoho Creator", subtitle: "Cloud services + low-code backend",
+      category: "enterprise", status: "Enterprise", glyph: "☁",
+      tags: ["Microsoft Azure", "Zoho Creator", "Integration"],
+      blurb: "Integrating the Zoho Creator loyalty backend with Microsoft Azure services and the business systems behind the Peet's Coffee and Krispy Kreme apps."
     },
     {
       id: "triage", title: "Customer Complaint Triage", subtitle: "AI that reads the room",
@@ -173,30 +236,6 @@ window.PORTFOLIO = {
       id: "power-agent", title: "Power Agent", subtitle: "Case study loading…",
       category: "ai", status: "Agent", glyph: "⚡",
       tags: ["AI Agent"],
-      blurb: ""
-    },
-    {
-      id: "job-pilot", title: "Job Pilot", subtitle: "Your job hunt, on autopilot",
-      category: "ai", status: "Agent", glyph: "✈",
-      tags: ["AI Agent", "Automation"],
-      blurb: "An AI copilot for the job hunt."
-    },
-    {
-      id: "peets-kk", title: "Peet's & Krispy Kreme App", subtitle: "Apps for global brands",
-      category: "apps", status: "App", glyph: "◉",
-      tags: ["App Development", "Mobile"],
-      blurb: "App development for Peet's Coffee and Krispy Kreme."
-    },
-    {
-      id: "cloud", title: "Azure × Zoho Creator", subtitle: "Cloud services + low-code backend",
-      category: "enterprise", status: "Enterprise", glyph: "☁",
-      tags: ["Azure", "Zoho Creator", "Backend"],
-      blurb: "Enterprise solutions on Azure services, with Zoho Creator as the backend."
-    },
-    {
-      id: "united", title: "United Airlines Hackathon", subtitle: "Hackathon build",
-      category: "hackathon", status: "Hackathon", glyph: "✦",
-      tags: ["Hackathon", "Aviation"],
       blurb: ""
     }
   ],

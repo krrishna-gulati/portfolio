@@ -1,23 +1,34 @@
 # Portfolio TODO
 
 All site content lives in `js/data.js`. Update it there and every section picks up the change.
+Live site: https://krrishna-gulati.github.io/portfolio/ (every push to `main` redeploys it).
 
-## Projects to add (send details for each)
+## Projects
 
-Each one is already on the site as a draft card. For each project, send: what it does, your role, the tech stack, results or impact, and links (GitHub, demo, screenshots).
+Filled in from the resume (details + pop-up case study):
 
-- [ ] Sorting Visualiser (the live demo already works in the project modal)
-- [ ] Brain Tumour Detection
-- [ ] United Airlines Hackathon
+- [x] Americana Loyalty Platform (KFC, Pizza Hut & Hardee's)
+- [x] Brain Tumour Detection (with GitHub link)
+- [x] Job Pilot
+- [x] Zoho MCP
+- [x] Peet's & Krispy Kreme Loyalty
+- [x] Flight Difficulty Score (United Airlines Hackathon)
+
+Still need details (not on the resume). For each, send: what it does, your role, the tech
+stack, results, and links (GitHub, demo, screenshots).
+
+- [ ] Sorting Visualiser (the live demo works; a GitHub link would be nice)
 - [ ] Customer Complaint Triage
 - [ ] Mail Agent
 - [ ] Power Agent
-- [ ] Job Pilot
-- [ ] Zoho MCP
-- [ ] Peet's & Krispy Kreme App
-- [ ] Azure Services
-- [ ] Zoho Creator as backend
-- [ ] Loyalty platform for KFC, Pizza Hut & Hardee's (current work)
+- [ ] Azure × Zoho Creator: the resume shows this, Zoho MCP and Peet's & Krispy Kreme are one
+      system. Keep three cards, or merge them into one?
+
+## Fix on the resume
+
+- [ ] The Job Pilot "GitHub" link points to github.com/krrishnagulati/Job_pilot, which is a 404
+      (the hyphenated krrishna-gulati/Job_pilot is a 404 too). Make the repo public or fix the
+      link, then add it to the Job Pilot `links` in `js/data.js`.
 
 ## Certificates
 
@@ -27,23 +38,14 @@ Each one is already on the site as a draft card. For each project, send: what it
 - [ ] Any more? (`Desktop\certificate` also has "certificate introduction to c++.pdf"
       and "krrishna_certificate.pdf", which aren't on the site yet)
 
-## Pending from you
+## Contact & links
 
-- [ ] Resume PDF: save it as `assets/resume.pdf`, then set `resume: "assets/resume.pdf"`
-      in `js/data.js` (until then the Resume buttons show "coming soon")
-- [x] LinkedIn URL (added)
-- [x] Personal email (added)
-- [x] Phone number (added)
-- [ ] GitHub URL, if you want it shown: set `github` in `js/data.js`
+- [x] Resume PDF (`assets/Krrishna_Gulati_Resume.pdf`). To update it, replace that file
+      (keep the name) and push
+- [x] LinkedIn, GitHub, email, phone
 
-## Please confirm (I made assumptions here)
+## Please confirm (the resume differed from earlier messages)
 
-- [ ] SE I start date: I used **Jun 2026 to Oct 2026**, then SE II from Nov 2026
-- [x] PEC branch: Electronics Engineering (added)
-- [ ] PEC: CGPA (optional) and start year (I used 2022)
-- [ ] Airbus internship: your team and what you worked on
-- [ ] Which projects belong to which role (internship, SE I or SE II)
-- [ ] Exact tech stack (languages, frameworks, ML libraries, AI tools) in the skills section
-- [ ] "Azure Services" and "Zoho Creator as backend" are combined into one card
-      ("Azure × Zoho Creator") and also listed in the stack. Keep that, split them
-      into two cards, or make them skills only?
+- [ ] Branch: the site now says **Electronics & Communication Engineering** (from the resume);
+      an earlier message said "Electronics Engineering"
+- [ ] AI SE II start: the site now says **Oct 2026** (from the resume); an earlier message said Nov 2026

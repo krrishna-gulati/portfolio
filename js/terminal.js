@@ -46,8 +46,9 @@
     whoami() {
       print(`<span class="hl">${esc(D.name)}</span>
 ${esc(D.role)} @ ${esc(D.company)}
-B.Tech Electronics Engineering · PEC (Punjab Engineering College) · Class of 2026
-ML enthusiast · software developer · app developer · MCP & API integrator`);
+B.Tech Electronics & Communication Engineering · PEC Chandigarh · CGPA 8.98 · Class of 2026
+Minor in Artificial Intelligence · IIT Ropar
+LLM applications · MCP & agents · machine learning · Python · APIs`);
     },
     about() { print(esc(D.about.replace(/\*/g, ""))); },
     experience() {
