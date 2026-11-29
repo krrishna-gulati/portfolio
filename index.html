@@ -9,6 +9,11 @@
   <meta property="og:title" content="Krrishna Gulati · Software Engineer II">
   <meta property="og:description" content="Software that thinks. ML · Apps · MCP · APIs.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060608'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23d4ff3f'%3EKG%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Krrishna">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -53,8 +58,27 @@
     <div class="nav__right">
       <button class="nav__cmd mono" id="cmdOpen" aria-label="Open command palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
       <a class="btn btn--sm" href="#contact" data-magnetic>Hire me</a>
+      <button class="nav__burger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+    <nav class="menu__inner" aria-label="Sections">
+      <ol class="menu__links" id="menuLinks">
+        <li style="--i:0"><a href="#about"><span>01</span>About</a></li>
+        <li style="--i:1"><a href="#journey"><span>02</span>Journey</a></li>
+        <li style="--i:2"><a href="#stack"><span>03</span>Stack</a></li>
+        <li style="--i:3"><a href="#mcp"><span>04</span>How I work</a></li>
+        <li style="--i:4"><a href="#work"><span>05</span>Work</a></li>
+        <li style="--i:5"><a href="#certs"><span>06</span>Trophy case</a></li>
+        <li style="--i:6"><a href="#terminal"><span>07</span>Terminal</a></li>
+        <li style="--i:7"><a href="#contact"><span>08</span>Contact</a></li>
+      </ol>
+      <div class="menu__actions" id="menuActions"></div>
+      <p class="menu__foot mono"><i class="pulse"></i><span id="menuStatus"></span></p>
+    </nav>
+  </div>
 
   <main id="main">
 
@@ -86,6 +110,7 @@
         </div>
       </div>
       <div class="hero__hint mono" aria-hidden="true"><span>move</span> · <span>click</span> · <span>explode</span></div>
+      <p class="hero__tap mono" aria-hidden="true">✦ tap the name ✦</p>
       <a href="#about" class="hero__scroll mono" aria-label="Scroll to about"><span>scroll</span><i></i></a>
     </section>
 
@@ -185,7 +210,7 @@
       <div class="mcp__copy">
         <p class="eyebrow mono" data-reveal>// 04 · how I work</p>
         <h2 class="h2" data-scramble>Wiring AI into <em class="serif">real</em> systems.</h2>
-        <p class="lead" data-reveal>I connect LLMs to tools, data and platforms through MCP servers and APIs, and use AI tools every day to get work done faster. Click any node to fire a tool call.</p>
+        <p class="lead" data-reveal>I connect LLMs to tools, data and platforms through MCP servers and APIs, and use AI tools every day to get work done faster. Tap or click any node to fire a tool call.</p>
         <div class="console mono" data-reveal>
           <div class="console__bar"><span>agent.log</span><span class="console__tag">simulated · live</span></div>
           <div class="console__body" id="mcpLog"></div>

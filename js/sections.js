@@ -83,7 +83,8 @@
       `<div class="level level--end" aria-hidden="true"><p>To be continued<span>…</span><br>next level loading.</p></div>`);
 
     const levels = $$(".level:not(.level--end)", track);
-    const mq = matchMedia("(max-width: 860px)");
+    // keep in sync with the vertical-journey media query in style.css
+    const mq = matchMedia("(max-width: 860px), (max-height: 560px)");
     let maxX = 0, current = -1, celebrated = false;
 
     function layout() {

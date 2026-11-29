@@ -1,0 +1,14 @@
+{
+  "name": "Krrishna Gulati · Portfolio",
+  "short_name": "Krrishna",
+  "description": "Software Engineer II at Americana Restaurants. ML, apps, MCP and APIs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#060608",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

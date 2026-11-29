@@ -21,6 +21,50 @@
     if (!D.resume) { FX.toast("Coming soon", "The resume is being finalised", "📄"); return; }
     window.open(D.resume, "_blank", "noopener");
   }
+  let palette = null; // { open, close }, set by initPalette
+
+  /* ---------- full-screen menu (phones & tablets, where the nav links are hidden) ---------- */
+  function initMenu() {
+    const btn = $("#menuBtn"), menu = $("#menu");
+    const acts = [
+      `<button class="is-primary" data-menu-palette>⌕ Search &amp; commands</button>`,
+      `<button data-open-terminal>Terminal &gt;_</button>`
+    ];
+    if (D.linkedin) acts.push(`<a href="${esc(D.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`);
+    if (D.email) acts.push(`<a href="mailto:${esc(D.email)}">Email ↗</a>`);
+    $("#menuActions").innerHTML = acts.join("");
+    $("#menuStatus").textContent = `${D.role} @ ${D.company}`;
+
+    const isOpen = () => menu.classList.contains("is-open");
+    function set(open) {
+      if (open === isOpen()) return;
+      if (open) {
+        // the circle reveal grows out of the burger button
+        const r = btn.getBoundingClientRect();
+        menu.style.setProperty("--ox", r.left + r.width / 2 + "px");
+        menu.style.setProperty("--oy", r.top + r.height / 2 + "px");
+      }
+      menu.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) setTimeout(() => $("a", menu).focus({ preventScroll: true }), 60);
+      else if (menu.contains(document.activeElement)) btn.focus({ preventScroll: true });
+    }
+
+    btn.addEventListener("click", () => set(!isOpen()));
+    menu.addEventListener("click", (e) => {
+      const el = e.target.closest("a, button");
+      if (!el) return;
+      const href = el.getAttribute("href") || "";
+      if (href.startsWith("#")) { e.preventDefault(); set(false); requestAnimationFrame(() => go(href)); }
+      else if (el.hasAttribute("data-menu-palette")) { set(false); setTimeout(() => palette && palette.open(), 250); }
+      else set(false); // terminal + external links are handled by the delegates / browser
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) set(false); });
+    matchMedia("(min-width: 1101px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+  }
 
   /* ---------- boot loader ---------- */
   function boot() {
@@ -105,10 +149,13 @@
     });
     const links = $$(".nav__links a");
     const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const menuLinks = $$("#menuLinks a");
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const id = e.target.id === "mcp" ? "stack" : e.target.id === "certs" ? "work" : e.target.id;
       links.forEach((a) => a.classList.toggle("is-active", a === map.get(id)));
+      // the menu lists every section, so it highlights the exact one
+      menuLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
     }), { rootMargin: "-45% 0px -50% 0px" });
     $$("main > section").forEach((s) => io.observe(s));
   }
@@ -119,7 +166,7 @@
     const nav = (label, sel, ico = "↗") => ({ ico, label: "Go to " + label, grp: "Navigate", run: () => go(sel) });
     const actions = [
       nav("About", "#about"), nav("Journey", "#journey"), nav("Stack", "#stack"), nav("How I work (MCP)", "#mcp"),
-      nav("Work", "#work"), nav("Achievements", "#certs"), nav("Terminal", "#terminal"), nav("Contact", "#contact"),
+      nav("Work", "#work"), nav("Trophy case", "#certs"), nav("Terminal", "#terminal"), nav("Contact", "#contact"),
       { ico: ">_", label: "Open terminal", grp: "Actions", run: () => Terminal.focus() },
       { ico: "↓", label: "Open resume", grp: "Actions", run: openResume },
       { ico: "@", label: "Copy email", grp: "Actions", run: copyEmail },
@@ -176,6 +223,7 @@
     });
     pal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
     $("#cmdOpen").addEventListener("click", open);
+    palette = { open, close };
 
     addEventListener("keydown", (e) => {
       const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
@@ -231,6 +279,7 @@
     FX.initSpot();
     initNav();
     initPalette();
+    initMenu();
     initDelegates();
     initEggs();
     boot();

@@ -37,6 +37,7 @@
       if (e.target.closest("a, button")) return;
       const p = pos(e);
       explode(p.x, p.y);
+      H.hero.classList.add("is-tapped");
     });
 
     FX.onVisible(H.hero, (v) => { H.visible = v; if (v) loop(); }, "0px");
@@ -78,6 +79,8 @@
     const y0 = box.y + box.h / 2 - (lh * lines.length) / 2 + lh / 2;
     lines.forEach((l, i) => o.fillText(l, cx, y0 + i * lh));
     const split = y0 + lh / 2; // boundary between line 1 and line 2
+    // lets the touch-screen "tap the name" hint sit just under the name
+    H.hero.style.setProperty("--name-bottom", Math.round(y0 + lh * (lines.length - 0.5) + fs * 0.45) + "px");
 
     const data = o.getImageData(0, 0, W, Ht).data;
     // small (mobile) text needs denser sampling to stay legible
